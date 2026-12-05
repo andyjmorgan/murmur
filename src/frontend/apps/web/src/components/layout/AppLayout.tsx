@@ -180,6 +180,9 @@ export function AppLayout() {
                 </a>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <a href="https://account.andrewmorgan.ai/security?app=murmur"><KeySquare /> Sign-in methods</a>
+              </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => logout()}>
                 <LogOut /> Sign out
               </DropdownMenuItem>

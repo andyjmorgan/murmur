@@ -12,7 +12,7 @@ cd src/frontend
 pnpm install
 pnpm --filter @murmur/web exec playwright install chromium
 
-export E2E_TOKEN_URL="https://auth.donkeywork.dev/realms/Agents/protocol/openid-connect/token"
+export E2E_TOKEN_URL="https://auth.andrewmorgan.ai/realms/platform/protocol/openid-connect/token"
 export E2E_CLIENT_ID="recordings-e2e"
 export E2E_USERNAME="e2e-recordings"
 export E2E_PASSWORD="<the e2e test user password>"   # CI secret E2E_PASSWORD

@@ -23,13 +23,13 @@ public class FeedSettingsServiceTests : IClassFixture<RecordingsTestFixture>
         scope.ServiceProvider.GetRequiredService<IdentityContext>().SetIdentity(userId);
         var service = scope.ServiceProvider.GetRequiredService<IFeedSettingsService>();
 
-        var settings = await service.GetAsync("https://recordings.donkeywork.dev");
+        var settings = await service.GetAsync("https://murmur.andrewmorgan.ai");
 
         Assert.Equal("Murmur", settings.Title);
         Assert.Equal("en-US", settings.Language);
         Assert.False(settings.IsExplicit);
         Assert.Null(settings.Author);
-        Assert.Equal($"https://recordings.donkeywork.dev/feeds/{userId}/all.xml", settings.MasterFeedUrl);
+        Assert.Equal($"https://murmur.andrewmorgan.ai/feeds/{userId}/all.xml", settings.MasterFeedUrl);
     }
 
     [Fact]
@@ -54,7 +54,7 @@ public class FeedSettingsServiceTests : IClassFixture<RecordingsTestFixture>
                     IsExplicit = true,
                     ItunesCategory = "Technology",
                 },
-                "https://recordings.donkeywork.dev");
+                "https://murmur.andrewmorgan.ai");
 
             Assert.Equal("Andy's Podcast", updated.Title);
             Assert.Equal("en-IE", updated.Language);
@@ -67,7 +67,7 @@ public class FeedSettingsServiceTests : IClassFixture<RecordingsTestFixture>
             readScope.ServiceProvider.GetRequiredService<IdentityContext>().SetIdentity(userId);
             var service = readScope.ServiceProvider.GetRequiredService<IFeedSettingsService>();
 
-            var settings = await service.GetAsync("https://recordings.donkeywork.dev");
+            var settings = await service.GetAsync("https://murmur.andrewmorgan.ai");
 
             Assert.Equal("Andy's Podcast", settings.Title);
             Assert.Equal("Tech ramblings and side-project notes.", settings.Description);
@@ -92,14 +92,14 @@ public class FeedSettingsServiceTests : IClassFixture<RecordingsTestFixture>
             var service = aScope.ServiceProvider.GetRequiredService<IFeedSettingsService>();
             await service.UpdateAsync(
                 new UpdateFeedSettingsRequestV1 { Title = "User A's feed" },
-                "https://recordings.donkeywork.dev");
+                "https://murmur.andrewmorgan.ai");
         }
 
         await using (var bScope = _fixture.Factory.Services.CreateAsyncScope())
         {
             bScope.ServiceProvider.GetRequiredService<IdentityContext>().SetIdentity(userB);
             var service = bScope.ServiceProvider.GetRequiredService<IFeedSettingsService>();
-            var settings = await service.GetAsync("https://recordings.donkeywork.dev");
+            var settings = await service.GetAsync("https://murmur.andrewmorgan.ai");
 
             Assert.Equal("Murmur", settings.Title);
         }

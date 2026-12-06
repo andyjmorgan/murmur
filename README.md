@@ -147,7 +147,7 @@ This is a modular monolith mirroring `DonkeyWork-Agents`.
 |---|---|
 | Backend | .NET 10, EF Core (Postgres), Kokoro TTS, SeaweedFS (S3) |
 | MCP | `ModelContextProtocol.AspNetCore` at `POST /mcp` (publicly `https://murmur.andrewmorgan.ai/mcp`, auth-gated via MultiAuth) |
-| Auth | Keycloak (existing `Agents` realm, audience `donkeywork-recordings-api`); MultiAuth accepts a Keycloak JWT **or** a user API key, so programmatic/MCP clients can use a key. The MCP endpoint is also an OAuth 2.1 protected resource for interactive clients |
+| Auth | Keycloak (`platform` realm, audience `donkeywork-recordings-api`); MultiAuth accepts a Keycloak JWT **or** a user API key, so programmatic/MCP clients can use a key. The MCP endpoint is also an OAuth 2.1 protected resource for interactive clients |
 | Frontend | React 19, Vite 7, Tailwind 3, Zustand, react-router-dom v7 — theme + auth lifted from `DonkeyWork-Agents` |
 | CI | GitHub Actions on self-hosted runners; images pushed to Nexus on main + semver tagged |
 | Infra | Provisioned out-of-band by the k3s-agentling: office cluster namespace `donkeywork-recordings` (API + web behind ingress `murmur.andrewmorgan.ai`, plus the legacy `recordings.donkeywork.dev`), attic SeaweedFS for the public-read `recordings` bucket served at `s3.donkeywork.dev` |

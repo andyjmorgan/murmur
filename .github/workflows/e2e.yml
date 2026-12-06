@@ -23,7 +23,7 @@ jobs:
       run:
         working-directory: src/frontend
     env:
-      E2E_TOKEN_URL: https://auth.donkeywork.dev/realms/Agents/protocol/openid-connect/token
+      E2E_TOKEN_URL: https://auth.andrewmorgan.ai/realms/platform/protocol/openid-connect/token
       E2E_CLIENT_ID: recordings-e2e
       E2E_USERNAME: e2e-recordings
       E2E_PASSWORD: ${{ secrets.E2E_PASSWORD }}

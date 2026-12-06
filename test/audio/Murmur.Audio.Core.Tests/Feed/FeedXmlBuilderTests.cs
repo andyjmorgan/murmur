@@ -20,8 +20,8 @@ public class FeedXmlBuilderTests
             Title = "Daily Roundup",
             Description = "Smoke test feed",
             Language = "en-US",
-            SelfUrl = $"https://recordings.donkeywork.dev/feeds/{userId}/{collectionId}.xml",
-            FeedBaseUrl = $"https://recordings.donkeywork.dev/feeds/{userId}",
+            SelfUrl = $"https://murmur.andrewmorgan.ai/feeds/{userId}/{collectionId}.xml",
+            FeedBaseUrl = $"https://murmur.andrewmorgan.ai/feeds/{userId}",
             Author = "Tester",
             AuthorEmail = "tester@example.com",
             ItunesCategory = "News",
@@ -52,7 +52,7 @@ public class FeedXmlBuilderTests
         Assert.Equal("https://s3.donkeywork.dev/recordings/cover.jpg", channelEl.Element(Itunes + "image")?.Attribute("href")?.Value);
 
         var atomSelf = channelEl.Element(Atom + "link");
-        Assert.Equal($"https://recordings.donkeywork.dev/feeds/{userId}/{collectionId}.xml", atomSelf?.Attribute("href")?.Value);
+        Assert.Equal($"https://murmur.andrewmorgan.ai/feeds/{userId}/{collectionId}.xml", atomSelf?.Attribute("href")?.Value);
         Assert.Equal("self", atomSelf?.Attribute("rel")?.Value);
 
         var items = channelEl.Elements("item").ToList();
